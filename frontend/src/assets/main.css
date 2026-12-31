@@ -1,2 +1,52 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: aifriend --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "aifriend";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #f7f3ec;
+  --color-base-200: #efe8dc;
+  --color-base-300: #e2d8c8;
+  --color-base-content: #2c2824;
+  --color-primary: #3f5d56;
+  --color-primary-content: #f7f3ec;
+  --color-secondary: #8a6a4f;
+  --color-secondary-content: #f7f3ec;
+  --color-accent: #c4785a;
+  --color-accent-content: #2c2824;
+  --color-neutral: #3a342e;
+  --color-neutral-content: #f7f3ec;
+  --color-info: #4d6d7a;
+  --color-info-content: #f7f3ec;
+  --color-success: #4f6f58;
+  --color-success-content: #f7f3ec;
+  --color-warning: #b5813d;
+  --color-warning-content: #2c2824;
+  --color-error: #9a4d45;
+  --color-error-content: #f7f3ec;
+  --radius-selector: 0.75rem;
+  --radius-field: 0.85rem;
+  --radius-box: 1.1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  background: #efe8dc;
+  color: #2c2824;
+}
+
+.companion-serif {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+}

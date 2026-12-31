@@ -1,14 +1,9 @@
 <script setup>
-
-import NavBar from "@/components/navbar/NavBar.vue";
+import WorkspaceShell from '@/components/workspace/WorkspaceShell.vue'
 </script>
 
 <template>
-  <NavBar>
+  <WorkspaceShell>
     <router-view />
-  </NavBar>
+  </WorkspaceShell>
 </template>
-
-<style scoped>
-
-</style>

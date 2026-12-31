@@ -1,14 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomepageIndex from "@/views/homepage/HomepageIndex.vue";
-import FriendIcon from "@/components/navbar/icons/FriendIcon.vue";
-import FriendIndex from "@/views/friend/FriendIndex.vue";
-import CreateIndex from "@/views/create/CreateIndex.vue";
-import NotFoundIndex from "@/views/error/NotFoundIndex.vue";
-import LoginIndex from "@/views/user/account/LoginIndex.vue";
-import RegisterIndex from "@/views/user/account/RegisterIndex.vue";
-import SpaceIndex from "@/views/user/space/SpaceIndex.vue";
-import ProfileIndex from "@/views/user/profile/ProfileIndex.vue";
-
+import HomepageIndex from '@/views/homepage/HomepageIndex.vue'
+import FriendIndex from '@/views/friend/FriendIndex.vue'
+import CreateIndex from '@/views/create/CreateIndex.vue'
+import MemoryIndex from '@/views/memory/MemoryIndex.vue'
+import ToolsIndex from '@/views/tools/ToolsIndex.vue'
+import NotFoundIndex from '@/views/error/NotFoundIndex.vue'
+import LoginIndex from '@/views/user/account/LoginIndex.vue'
+import RegisterIndex from '@/views/user/account/RegisterIndex.vue'
+import SpaceIndex from '@/views/user/space/SpaceIndex.vue'
+import ProfileIndex from '@/views/user/profile/ProfileIndex.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -27,6 +27,16 @@ const router = createRouter({
       path: '/create/',
       component: CreateIndex,
       name: 'create-index',
+    },
+    {
+      path: '/memory/',
+      component: MemoryIndex,
+      name: 'memory-index',
+    },
+    {
+      path: '/tools/',
+      component: ToolsIndex,
+      name: 'tools-index',
     },
     {
       path: '/404/',
@@ -56,7 +66,7 @@ const router = createRouter({
     {
       path: '/:pathMatch(.*)*',
       component: NotFoundIndex,
-      name: 'not-found'
+      name: 'not-found',
     },
   ],
 })
