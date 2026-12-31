@@ -50,7 +50,7 @@ import SearchIcon from "@/components/navbar/icons/SearchIcon.vue";
           </RouterLink>
         </li>
         <li>
-          <RouterLink :="{name: 'friend-index'}" active-class="menu-focus" class="is-drawer-close:tooltip is-drawer-close:tooltip-right py-3" data-tip="好友">
+          <RouterLink :to="{name: 'friend-index'}" active-class="menu-focus" class="is-drawer-close:tooltip is-drawer-close:tooltip-right py-3" data-tip="好友">
             <FriendIcon />
             <span class="is-drawer-close:hidden text-base ml-2 whitespace-nowrap">好友</span>
           </RouterLink>
