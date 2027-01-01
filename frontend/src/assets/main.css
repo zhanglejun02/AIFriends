@@ -1,39 +1,68 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: aifriend --default;
+  themes: mori --default;
 }
 
 @plugin "daisyui/theme" {
-  name: "aifriend";
+  name: "mori";
   default: true;
   prefersdark: false;
   color-scheme: light;
-  --color-base-100: #f7f3ec;
-  --color-base-200: #efe8dc;
-  --color-base-300: #e2d8c8;
-  --color-base-content: #2c2824;
-  --color-primary: #3f5d56;
-  --color-primary-content: #f7f3ec;
-  --color-secondary: #8a6a4f;
-  --color-secondary-content: #f7f3ec;
-  --color-accent: #c4785a;
-  --color-accent-content: #2c2824;
-  --color-neutral: #3a342e;
-  --color-neutral-content: #f7f3ec;
-  --color-info: #4d6d7a;
-  --color-info-content: #f7f3ec;
-  --color-success: #4f6f58;
-  --color-success-content: #f7f3ec;
-  --color-warning: #b5813d;
-  --color-warning-content: #2c2824;
-  --color-error: #9a4d45;
-  --color-error-content: #f7f3ec;
+  --color-base-100: #ffffff;
+  --color-base-200: #fdfef9;
+  --color-base-300: #e3e9dc;
+  --color-base-content: #293a2b;
+  --color-primary: #587641;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e3eed6;
+  --color-secondary-content: #405d35;
+  --color-accent: #adca73;
+  --color-accent-content: #293a2b;
+  --color-neutral: #405d35;
+  --color-neutral-content: #fdfef9;
+  --color-info: #66725f;
+  --color-info-content: #fdfef9;
+  --color-success: #587641;
+  --color-success-content: #ffffff;
+  --color-warning: #f5d47f;
+  --color-warning-content: #293a2b;
+  --color-error: #c56b62;
+  --color-error-content: #fff7f5;
   --radius-selector: 0.75rem;
-  --radius-field: 0.85rem;
-  --radius-box: 1.1rem;
+  --radius-field: 0.9rem;
+  --radius-box: 1.35rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
+}
+
+@font-face {
+  font-family: MoriNunito;
+  src: url("./mori/fonts/Nunito_400Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: MoriNunito;
+  src: url("./mori/fonts/Nunito_700Bold.ttf") format("truetype");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+:root {
+  --mori-ink: #293a2b;
+  --mori-muted: #66725f;
+  --mori-dark: #405d35;
+  --mori-primary: #587641;
+  --mori-sprout: #adca73;
+  --mori-active: #e3eed6;
+  --mori-rail: #f3f7ee;
+  --mori-page: #fdfef9;
+  --mori-card: #ffffff;
+  --mori-line: #e3e9dc;
+  --mori-peach: #f5bda4;
+  --mori-butter: #f5d47f;
 }
 
 html,
@@ -43,10 +72,70 @@ body,
 }
 
 body {
-  background: #efe8dc;
-  color: #2c2824;
+  background: var(--mori-page);
+  color: var(--mori-ink);
+  font-family: MoriNunito, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 
 .companion-serif {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+  font-family: MoriNunito, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.mori-page {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+.mori-panel,
+.ee-card,
+.mori-card {
+  border: 1px solid var(--mori-line);
+  background: var(--mori-card);
+  border-radius: 22px;
+  padding: 20px 24px;
+}
+
+.btn {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background: var(--mori-primary);
+  border-color: var(--mori-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--mori-dark);
+  border-color: var(--mori-dark);
+}
+
+.input,
+.textarea,
+.select {
+  border-color: #d0ddc5;
+  background: #fff;
+}
+
+.menu-active {
+  background: var(--mori-active) !important;
+  color: var(--mori-dark) !important;
+  font-weight: 700;
+}
+
+@media (max-width: 690px) {
+  .mori-page {
+    padding: 18px 16px 28px;
+  }
+
+  .mori-panel,
+  .ee-card,
+  .mori-card {
+    padding: 15px 18px;
+    border-radius: 20px;
+  }
 }
