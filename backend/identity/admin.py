@@ -1,3 +1,3 @@
 from django.contrib import admin
 
-# Register your models here.
+# User accounts use Django's built-in auth admin.

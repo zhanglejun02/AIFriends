@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from conversation.models import ConversationSession, ConversationTurn
+
+admin.site.register(ConversationSession)
+admin.site.register(ConversationTurn)

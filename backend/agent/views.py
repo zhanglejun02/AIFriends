@@ -3,48 +3,58 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from agent.stubs import get_agent_runtime, get_model_provider
-from conversation.stubs import get_conversation_store
-from identity.stubs import get_identity_service
-from memory.stubs import get_memory_store
+from conversation.store import get_conversation_store
+from identity.services import get_identity_service
+from memory.store import get_memory_store, get_or_create_settings
 from tools.stubs import get_tool_registry
 
 
-def _module(name: str, detail: str) -> dict:
-    return {"module": name, "ready": False, "stub": True, "detail": detail}
+def _module(name: str, ready: bool, detail: str) -> dict:
+    return {"module": name, "ready": ready, "stub": not ready, "detail": detail}
 
 
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def agent_status(request):
-    identity = get_identity_service()
+    identity = get_identity_service(request)
     persona = identity.companion_persona()
     user = identity.current_user()
+    settings = None
+    if user.authenticated and user.user_id:
+        current = get_or_create_settings(user.user_id)
+        settings = {
+            "auto_learn": current.auto_learn,
+            "recall_enabled": current.recall_enabled,
+        }
+    memories = get_memory_store().list_memories(user.user_id) if user.user_id else []
     return Response(
         {
             "product": "AIFriends",
             "ready": False,
             "stub": True,
-            "detail": "个人助手骨架已就位。对话、记忆、工具和模型调用都还没有接通。",
+            "detail": "登录、会话和记忆已经可以保存。模型调用还没有接通。",
             "persona": {
                 "name": persona.name,
                 "role": persona.role,
                 "style": persona.style,
             },
             "user": {
+                "user_id": user.user_id,
                 "display_name": user.display_name,
                 "authenticated": user.authenticated,
             },
+            "memory_settings": settings,
             "modules": [
-                _module("identity", "登录尚未接通，人设仍是本地草稿。"),
-                _module("conversation", "会话不会保存，消息不会发给模型。"),
-                _module("memory", "没有写入或检索。"),
-                _module("tools", "工具注册表为空。"),
-                _module("permissions", "有副作用的调用会被拒绝，审批界面尚未接通。"),
-                _module("agent", "运行时只组装上下文，不调用任何模型提供方。"),
+                _module("identity", True, "可以注册和登录。未登录时会话不会保存。"),
+                _module("conversation", True, "已登录时会保存会话和消息。"),
+                _module("memory", True, "可以记住、检索、删除和导出。模型自动学习要等模型接通。"),
+                _module("tools", False, "工具注册表为空。"),
+                _module("permissions", False, "有副作用的调用会被拒绝，审批界面尚未接通。"),
+                _module("agent", False, "运行时会保存这一轮并检索记忆，但还没有模型提供方。"),
             ],
             "counts": {
                 "sessions": len(get_conversation_store().list_sessions(user.user_id)),
-                "memories": len(get_memory_store().recall(user.user_id, "")),
+                "memories": len([item for item in memories if item.status == "active"]),
                 "tools": len(get_tool_registry().list_tools()),
             },
             "provider": get_model_provider().__class__.__name__,
@@ -61,13 +71,23 @@ def agent_turn(request):
     if not user_message:
         return Response({"detail": "message is required"}, status=400)
 
-    result = get_agent_runtime().run_turn(session_id, user_message)
+    user = get_identity_service(request).current_user()
+    result = get_agent_runtime().run_turn(session_id, user_message, user_id=user.user_id)
     return Response(
         {
             "session_id": result.session_id,
             "reply": result.reply,
             "stub": result.stub,
             "detail": result.detail,
-        },
-        status=503,
+            "persisted": result.persisted,
+            "memories": [
+                {
+                    "memory_id": item.memory_id,
+                    "kind": item.kind,
+                    "content": item.content,
+                    "source": item.source,
+                }
+                for item in result.memories
+            ],
+        }
     )

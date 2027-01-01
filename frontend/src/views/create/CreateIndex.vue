@@ -3,7 +3,7 @@
     <p class="text-sm text-base-content/50">留给自己的纸页</p>
     <h2 class="companion-serif mt-2 text-3xl">随手记</h2>
     <p class="mt-3 max-w-xl leading-7 text-base-content/70">
-      这里不是创作社区。它会成为你和阿伴共用的草稿处：想法、待办、还没说完的话。
+      这里是普通草稿，不进入长期记忆，也不会被自动学习。想法、待办、还没说完的话可以先放在这里。
     </p>
 
     <div class="mt-8 rounded-box border border-base-300 bg-base-100 p-5">
@@ -14,7 +14,7 @@
         placeholder="这一页还不会保存。"
         disabled
       ></textarea>
-      <p class="mt-3 text-sm text-base-content/55">记录能力要等对话和记忆接通后才会真正留下。</p>
+      <p class="mt-3 text-sm text-base-content/55">这一页还不会保存。它不会写入记忆页。</p>
     </div>
   </section>
 </template>

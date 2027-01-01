@@ -24,6 +24,8 @@ class ModelRequest:
     memories: tuple[MemoryRecord, ...]
     tools: tuple[ToolSpec, ...]
     user_message: str
+    profile: str = ""
+    source_turns: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,8 @@ class TurnResult:
     reply: str
     stub: bool
     detail: str
+    persisted: bool = False
+    memories: tuple[MemoryRecord, ...] = field(default_factory=tuple)
 
 
 class ModelProvider(Protocol):
@@ -46,5 +50,5 @@ class ModelProvider(Protocol):
 
 
 class AgentRuntime(Protocol):
-    def run_turn(self, session_id: str, user_message: str) -> TurnResult:
-        """Run one conversation turn through the stubbed modules."""
+    def run_turn(self, session_id: str, user_message: str, user_id: str | None = None) -> TurnResult:
+        """Run one conversation turn."""

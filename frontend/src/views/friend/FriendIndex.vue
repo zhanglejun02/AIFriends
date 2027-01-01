@@ -9,7 +9,7 @@
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
       <article class="rounded-box border border-dashed border-base-300 bg-base-100 p-5">
         <p class="font-medium">还没有记下谁</p>
-        <p class="mt-2 text-sm leading-6 text-base-content/65">身份模块接通后，这里才会出现真实的人。</p>
+        <p class="mt-2 text-sm leading-6 text-base-content/65">登录已经接通。身边的人这份名单还没有单独保存。</p>
       </article>
       <article class="rounded-box border border-base-300 bg-base-100 p-5">
         <p class="font-medium">阿伴会怎么用这些关系</p>
