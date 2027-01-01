@@ -108,19 +108,19 @@ onMounted(refresh)
 
 <template>
   <section class="mx-auto max-w-3xl px-4 py-8 sm:px-8">
-    <p class="text-sm text-base-content/50">MEMORY</p>
+    <p class="text-sm text-base-content/50">怡怡帮你收着</p>
     <h2 class="companion-serif mt-2 text-3xl">记忆</h2>
     <p class="mt-3 max-w-xl leading-7 text-base-content/70">
       会话里刚说过的话，和值得长期留下的事实，分开存放。删除一条记忆后，出处原文不再被检索，你打开那段聊天仍能看见。
     </p>
 
-    <div v-if="!loggedIn" class="mt-8 rounded-box border border-base-300 bg-base-100 p-5">
+    <div v-if="!loggedIn" class="yiyi-card mt-8 rounded-box p-5">
       <p>登录后才能查看和管理记忆。</p>
       <RouterLink :to="{ name: 'user-account-login-index' }" class="btn btn-primary btn-sm mt-4">去登录</RouterLink>
     </div>
 
     <div v-else class="mt-8 space-y-4">
-      <article class="rounded-box border border-base-300 bg-base-100 p-5">
+      <article class="yiyi-card rounded-box p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h3 class="font-medium">学习与召回</h3>
           <button class="btn btn-sm btn-ghost" type="button" @click="exportAll">一键导出</button>
@@ -135,7 +135,7 @@ onMounted(refresh)
         </label>
       </article>
 
-      <article class="rounded-box border border-base-300 bg-base-100 p-5">
+      <article class="yiyi-card rounded-box p-5">
         <h3 class="font-medium">亲手记下</h3>
         <textarea v-model="draft" class="textarea textarea-bordered mt-3 min-h-24 w-full" placeholder="例如：喜欢简短的回答"></textarea>
         <p v-if="error" class="mt-2 text-sm text-error">{{ error }}</p>
@@ -145,7 +145,7 @@ onMounted(refresh)
       <article
         v-for="item in memories"
         :key="item.memory_id"
-        class="rounded-box border border-base-300 bg-base-100 p-5"
+        class="yiyi-card rounded-box p-5"
       >
         <div class="flex items-center justify-between gap-3">
           <p class="text-xs tracking-[0.16em] text-base-content/45">{{ item.kind }} · {{ item.status }} · {{ item.source }}</p>

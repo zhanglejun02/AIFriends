@@ -31,3 +31,14 @@ def favicon(request):
     if not icon_path.is_file():
         return HttpResponse(status=404)
     return FileResponse(icon_path.open("rb"), content_type="image/x-icon")
+
+
+def frontend_public_file(request, filename: str):
+    allowed = {"yiyi-avatar.png", "favicon.ico"}
+    if filename not in allowed:
+        return HttpResponse(status=404)
+    file_path = _frontend_dir() / filename
+    if not file_path.is_file():
+        return HttpResponse(status=404)
+    content_type = "image/png" if filename.endswith(".png") else "image/x-icon"
+    return FileResponse(file_path.open("rb"), content_type=content_type)

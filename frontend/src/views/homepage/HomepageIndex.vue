@@ -3,9 +3,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { loadSession, submitTurn } from '@/modules/agent/client'
 import { isLoggedIn } from '@/modules/auth/session'
+import YiyiAvatar from '@/components/companion/YiyiAvatar.vue'
 
 const draft = ref('')
-const notice = ref('我在这儿。想说什么都可以。')
+const notice = ref('我在这儿呀。想说什么都可以。')
 const turns = ref([])
 const sessionId = ref('draft')
 const sending = ref(false)
@@ -21,6 +22,9 @@ async function restoreSession() {
       sessionId.value = session.session_id
       turns.value = session.turns || []
       sessionStorage.setItem('aifriends_session', session.session_id)
+      if (turns.value.length) {
+        notice.value = ''
+      }
       return
     }
   }
@@ -83,13 +87,18 @@ function startFresh() {
 </script>
 
 <template>
-  <section class="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-3xl flex-col px-4 py-8 sm:px-8">
+  <section class="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-3xl flex-col px-4 py-5 sm:px-8 sm:py-8">
     <div class="mb-8 flex items-start justify-between gap-4">
       <div>
-        <p class="text-sm text-base-content/50">私人同伴 · {{ loggedIn ? '会话会保存' : '未登录，不保存' }}</p>
-        <h2 class="companion-serif mt-2 text-4xl leading-tight">我在这儿。</h2>
+        <div class="flex items-center gap-3">
+          <YiyiAvatar size="lg" />
+          <div>
+            <p class="text-sm text-base-content/50">怡怡 · {{ loggedIn ? '会话会保存' : '未登录，不保存' }}</p>
+            <h2 class="companion-serif mt-1 text-3xl leading-tight sm:text-4xl">我在这儿呀。</h2>
+          </div>
+        </div>
         <p class="mt-3 max-w-xl text-base leading-7 text-base-content/70">
-          这是你的工作台。模型还没有接通；登录后，你说的话和你让我记住的事会留下来。
+          想说就说。登录后，你的话和你让我记住的事会留下来。模型还没有接通，所以我现在还不能真正聊天。
         </p>
       </div>
       <button class="btn btn-ghost btn-sm" type="button" @click="startFresh">新对话</button>
@@ -99,13 +108,20 @@ function startFresh() {
       <article
         v-for="(turn, index) in turns"
         :key="`${turn.role}-${index}`"
-        class="rounded-box border border-base-300 bg-base-100 p-5"
+        class="rounded-box p-5"
+        :class="turn.role === 'user' ? 'yiyi-user-card' : 'yiyi-card'"
       >
-        <p class="text-xs tracking-[0.16em] text-base-content/45">{{ turn.role === 'user' ? '你' : '阿伴' }}</p>
+        <div class="flex items-center gap-2">
+          <YiyiAvatar v-if="turn.role !== 'user'" size="sm" />
+          <p class="text-xs text-base-content/45">{{ turn.role === 'user' ? '你' : '怡怡' }}</p>
+        </div>
         <p class="mt-2 whitespace-pre-wrap leading-7">{{ turn.content }}</p>
       </article>
-      <article v-if="!turns.length" class="rounded-box border border-base-300 bg-base-100 p-5">
-        <p class="text-xs tracking-[0.16em] text-base-content/45">阿伴</p>
+      <article v-if="!turns.length" class="yiyi-card rounded-box p-5">
+        <div class="flex items-center gap-2">
+          <YiyiAvatar size="sm" />
+          <p class="text-xs text-base-content/45">怡怡</p>
+        </div>
         <p class="mt-2 whitespace-pre-wrap leading-7">{{ notice }}</p>
       </article>
       <p v-else-if="notice && notice !== turns[turns.length - 1]?.content" class="text-sm leading-6 text-base-content/60">{{ notice }}</p>
@@ -123,18 +139,18 @@ function startFresh() {
       </div>
     </div>
 
-    <form class="sticky bottom-0 mt-8 bg-gradient-to-t from-base-200 via-base-200 to-transparent pb-4 pt-6" @submit.prevent="send">
+    <form class="sticky bottom-0 mt-6 bg-gradient-to-t from-base-200 via-base-200 to-transparent pb-3 pt-4 sm:mt-8 sm:pb-4 sm:pt-6" @submit.prevent="send">
       <label class="sr-only" for="composer">写下想说的话</label>
       <textarea
         id="composer"
         v-model="draft"
-        class="textarea textarea-bordered min-h-28 w-full bg-base-100 text-base leading-7"
-        placeholder="写给阿伴…"
+        class="textarea textarea-bordered min-h-20 w-full bg-base-100 text-base leading-7 sm:min-h-28"
+        placeholder="写给怡怡…"
       ></textarea>
       <div class="mt-3 flex items-center justify-between gap-3">
         <p class="text-xs text-base-content/50">可以说「记住……」「忘掉……」或「你记得什么」。</p>
         <button class="btn btn-primary" type="submit" :disabled="sending || !draft.trim()">
-          {{ sending ? '确认中' : '放下这句话' }}
+          {{ sending ? '等一下' : '说给怡怡' }}
         </button>
       </div>
     </form>

@@ -6,9 +6,9 @@ const FALLBACK_STATUS = {
   stub: true,
   detail: '后端状态暂时读不到。界面仍按当前能确认的状态展示。',
   persona: {
-    name: '阿伴',
+    name: '怡怡',
     role: '私人同伴',
-    style: '平静、具体、记得你在意的事',
+    style: '软软的，有点小脾气，记得你在意的事',
   },
   user: {
     display_name: '未登录',

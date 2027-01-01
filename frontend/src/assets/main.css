@@ -8,29 +8,29 @@
   default: true;
   prefersdark: false;
   color-scheme: light;
-  --color-base-100: #f7f3ec;
-  --color-base-200: #efe8dc;
-  --color-base-300: #e2d8c8;
-  --color-base-content: #2c2824;
-  --color-primary: #3f5d56;
-  --color-primary-content: #f7f3ec;
-  --color-secondary: #8a6a4f;
-  --color-secondary-content: #f7f3ec;
-  --color-accent: #c4785a;
-  --color-accent-content: #2c2824;
-  --color-neutral: #3a342e;
-  --color-neutral-content: #f7f3ec;
-  --color-info: #4d6d7a;
-  --color-info-content: #f7f3ec;
-  --color-success: #4f6f58;
-  --color-success-content: #f7f3ec;
-  --color-warning: #b5813d;
-  --color-warning-content: #2c2824;
-  --color-error: #9a4d45;
-  --color-error-content: #f7f3ec;
-  --radius-selector: 0.75rem;
-  --radius-field: 0.85rem;
-  --radius-box: 1.1rem;
+  --color-base-100: #f8fbef;
+  --color-base-200: #eef6dc;
+  --color-base-300: #d7e6b8;
+  --color-base-content: #314226;
+  --color-primary: #7fa34a;
+  --color-primary-content: #f8fbef;
+  --color-secondary: #f3c9b8;
+  --color-secondary-content: #5a3b32;
+  --color-accent: #e39a8a;
+  --color-accent-content: #4a2d28;
+  --color-neutral: #4d6238;
+  --color-neutral-content: #f8fbef;
+  --color-info: #6f9a78;
+  --color-info-content: #f8fbef;
+  --color-success: #6f9a4d;
+  --color-success-content: #f8fbef;
+  --color-warning: #d4a24a;
+  --color-warning-content: #3d2f16;
+  --color-error: #c56b62;
+  --color-error-content: #fff7f5;
+  --radius-selector: 1.2rem;
+  --radius-field: 1.15rem;
+  --radius-box: 1.6rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
@@ -43,10 +43,37 @@ body,
 }
 
 body {
-  background: #efe8dc;
-  color: #2c2824;
+  background:
+    radial-gradient(circle at top left, #f7fbe8 0, transparent 36%),
+    radial-gradient(circle at bottom right, #f6e4d8 0, transparent 32%),
+    #eef6dc;
+  color: #314226;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
 
 .companion-serif {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.yiyi-card {
+  border: 1px solid #d7e6b8;
+  background: #f8fbef;
+  box-shadow: 0 10px 24px rgba(127, 163, 74, 0.08);
+}
+
+.yiyi-user-card {
+  border: 1px solid #f0d4c8;
+  background: #fff7f2;
+  box-shadow: 0 10px 24px rgba(227, 154, 138, 0.08);
+}
+
+.menu-active {
+  background: #d7e6b8 !important;
+  color: #314226 !important;
+}
+
+.btn {
+  border-radius: 999px;
 }

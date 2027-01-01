@@ -7,6 +7,7 @@ import FriendIcon from '@/components/navbar/icons/FriendIcon.vue'
 import CreateIcon from '@/components/navbar/icons/CreateIcon.vue'
 import MemoryIcon from '@/components/navbar/icons/MemoryIcon.vue'
 import ToolsIcon from '@/components/navbar/icons/ToolsIcon.vue'
+import YiyiAvatar from '@/components/companion/YiyiAvatar.vue'
 import { loadAgentStatus, loadSessions } from '@/modules/agent/client'
 import { clearTokens, isLoggedIn } from '@/modules/auth/session'
 import { useRouter } from 'vue-router'
@@ -59,7 +60,7 @@ const pageTitle = computed(() => {
     '404': '没有这一页',
     'not-found': '没有这一页',
   }
-  return titles[route.name] || 'AI Friends'
+  return titles[route.name] || '怡怡'
 })
 
 async function refreshShell() {
@@ -94,8 +95,9 @@ watch(() => route.fullPath, refreshShell)
           <label for="workspace-drawer" class="btn btn-square btn-ghost lg:hidden" aria-label="打开侧栏">
             <MenuIcon />
           </label>
+          <YiyiAvatar size="sm" />
           <div>
-            <p class="text-xs tracking-[0.18em] text-base-content/50">AI FRIENDS</p>
+            <p class="text-xs text-base-content/50">怡怡在这儿</p>
             <h1 class="companion-serif text-xl leading-tight">{{ pageTitle }}</h1>
           </div>
         </div>
@@ -126,10 +128,15 @@ watch(() => route.fullPath, refreshShell)
             <p class="font-medium">此刻</p>
             <button class="btn btn-ghost btn-sm" type="button" @click="contextOpen = false">关闭</button>
           </div>
-          <p class="text-xs tracking-[0.16em] text-base-content/45">COMPANION</p>
-          <h2 class="companion-serif mt-1 text-2xl">{{ status?.persona?.name || '阿伴' }}</h2>
-          <p class="mt-2 text-sm leading-6 text-base-content/70">
-            {{ status?.persona?.style || '平静、具体，先把位置留给你。' }}
+          <div class="flex items-center gap-3">
+            <YiyiAvatar size="lg" />
+            <div>
+              <p class="text-xs text-base-content/45">你的小同伴</p>
+              <h2 class="companion-serif mt-1 text-2xl">{{ status?.persona?.name || '怡怡' }}</h2>
+            </div>
+          </div>
+          <p class="mt-3 text-sm leading-6 text-base-content/70">
+            {{ status?.persona?.style || '软软的，有点小脾气，记得你在意的事。' }}
           </p>
 
           <div class="mt-6 space-y-3">
@@ -153,12 +160,10 @@ watch(() => route.fullPath, refreshShell)
       <label for="workspace-drawer" aria-label="关闭侧栏" class="drawer-overlay"></label>
       <aside class="flex min-h-full w-72 flex-col bg-base-100 px-4 py-5">
         <div class="mb-6 flex items-center gap-3 px-2">
-          <div class="flex size-11 items-center justify-center rounded-full bg-primary text-primary-content companion-serif text-lg">
-            伴
-          </div>
+          <YiyiAvatar size="md" />
           <div>
-            <p class="companion-serif text-lg leading-none">阿伴</p>
-            <p class="mt-1 text-xs text-base-content/55">你的私人同伴</p>
+            <p class="companion-serif text-lg leading-none">怡怡</p>
+            <p class="mt-1 text-xs text-base-content/55">抹茶小包子</p>
           </div>
         </div>
 
