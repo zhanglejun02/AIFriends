@@ -16,7 +16,7 @@ class AgentRuntimeTests(TestCase):
 
     def test_provider_refuses_to_call_a_model(self):
         request = ModelRequest(
-            persona=CompanionPersona("ee", "私人同伴", "安静", ()),
+            persona=CompanionPersona("mori", "私人同伴", "安静", ()),
             user=UserIdentity(None, "未登录", False),
             history=(),
             memories=(),

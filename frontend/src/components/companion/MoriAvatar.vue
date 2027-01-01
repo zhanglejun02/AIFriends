@@ -1,5 +1,5 @@
 <script setup>
-import avatar from '@/assets/ee-avatar.png'
+import symbol from '@/assets/mori/logo/mori-symbol.svg'
 
 defineProps({
   size: {
@@ -17,9 +17,9 @@ const sizes = {
 
 <template>
   <img
-    :src="avatar"
-    alt="ee"
-    class="rounded-full object-cover ring-2 ring-primary/20"
+    :src="symbol"
+    alt="mori"
+    class="rounded-full bg-[#eff6df] object-contain"
     :class="sizes[size] || sizes.md"
   />
 </template>

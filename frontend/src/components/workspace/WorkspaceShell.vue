@@ -1,47 +1,35 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import MenuIcon from '@/components/navbar/icons/MenuIcon.vue'
-import HomepageIcon from '@/components/navbar/icons/HomepageIcon.vue'
-import FriendIcon from '@/components/navbar/icons/FriendIcon.vue'
-import CreateIcon from '@/components/navbar/icons/CreateIcon.vue'
-import MemoryIcon from '@/components/navbar/icons/MemoryIcon.vue'
-import ToolsIcon from '@/components/navbar/icons/ToolsIcon.vue'
-import EeAvatar from '@/components/companion/EeAvatar.vue'
+import { useRoute, useRouter } from 'vue-router'
+import lockup from '@/assets/mori/logo/mori-lockup.svg'
+import symbol from '@/assets/mori/logo/mori-symbol.svg'
+import menuIcon from '@/assets/mori/interface/menu.svg'
+import chatIcon from '@/assets/mori/interface/chat.svg'
+import memoryIcon from '@/assets/mori/interface/memory.svg'
+import noteIcon from '@/assets/mori/icons/note.svg'
+import toolsIcon from '@/assets/mori/interface/tools.svg'
+import leafIcon from '@/assets/mori/interface/leaf.svg'
+import cupIcon from '@/assets/mori/icons/cup.svg'
 import { loadAgentStatus, loadSessions } from '@/modules/agent/client'
 import { clearTokens, isLoggedIn } from '@/modules/auth/session'
-import { useRouter } from 'vue-router'
 
 const route = useRoute()
 const router = useRouter()
 const status = ref(null)
 const sessions = ref([])
-const contextOpen = ref(false)
 const loggedIn = ref(isLoggedIn())
 
-const moduleLabels = {
-  identity: '身份',
-  conversation: '对话',
-  memory: '记忆',
-  tools: '工具',
-  permissions: '许可',
-  agent: '运行时',
-}
-
 const navItems = [
-  { name: 'homepage-index', label: '对话', tip: '对话', icon: HomepageIcon },
-  { name: 'friend-index', label: '身边的人', tip: '身边的人', icon: FriendIcon },
-  { name: 'create-index', label: '随手记', tip: '随手记', icon: CreateIcon },
-  { name: 'memory-index', label: '记忆', tip: '记忆', icon: MemoryIcon },
-  { name: 'tools-index', label: '能力', tip: '能力', icon: ToolsIcon },
+  { name: 'homepage-index', label: '对话', icon: chatIcon },
+  { name: 'friend-index', label: '身边的人', icon: leafIcon },
+  { name: 'create-index', label: '随手记', icon: noteIcon },
+  { name: 'memory-index', label: '记忆', icon: memoryIcon },
+  { name: 'tools-index', label: '能力', icon: toolsIcon },
 ]
 
 function closeDrawer() {
   const drawer = document.getElementById('workspace-drawer')
-  if (drawer) {
-    drawer.checked = false
-  }
-  contextOpen.value = false
+  if (drawer) drawer.checked = false
 }
 
 watch(() => route.fullPath, closeDrawer)
@@ -53,14 +41,14 @@ const pageTitle = computed(() => {
     'create-index': '随手记',
     'memory-index': '记忆',
     'tools-index': '能力与许可',
-    'user-account-login-index': '回来坐一会儿',
-    'user-account-register-index': '给自己留一个位置',
+    'user-account-login-index': '登录',
+    'user-account-register-index': '注册',
     'user-space-index': '个人空间',
     'user-profile-index': '你的资料',
     '404': '没有这一页',
     'not-found': '没有这一页',
   }
-  return titles[route.name] || 'ee'
+  return titles[route.name] || 'mori'
 })
 
 async function refreshShell() {
@@ -87,109 +75,70 @@ watch(() => route.fullPath, refreshShell)
 </script>
 
 <template>
-  <div class="drawer lg:drawer-open min-h-screen bg-base-200">
+  <div class="drawer lg:drawer-open min-h-screen bg-[var(--mori-page)] text-[var(--mori-ink)]">
     <input id="workspace-drawer" type="checkbox" class="drawer-toggle" />
     <div class="drawer-content flex min-h-screen flex-col">
-      <header class="flex items-center justify-between gap-3 border-b border-base-300 bg-base-100/90 px-4 py-3 backdrop-blur">
-        <div class="flex items-center gap-2">
+      <header class="flex items-center justify-between gap-3 border-b border-[var(--mori-line)] bg-[var(--mori-page)]/95 px-4 py-3">
+        <div class="flex items-center gap-3">
           <label for="workspace-drawer" class="btn btn-square btn-ghost lg:hidden" aria-label="打开侧栏">
-            <MenuIcon />
+            <img :src="menuIcon" alt="" class="size-6" />
           </label>
-          <EeAvatar size="sm" />
-          <div>
-            <p class="text-xs text-base-content/50">ee在这儿</p>
-            <h1 class="companion-serif text-xl leading-tight">{{ pageTitle }}</h1>
-          </div>
+          <RouterLink :to="{ name: 'homepage-index' }" class="flex items-center lg:hidden">
+            <img :src="lockup" alt="mori" class="h-9 w-auto" />
+          </RouterLink>
+          <span class="hidden text-sm text-[var(--mori-muted)] sm:inline">{{ pageTitle }}</span>
         </div>
         <div class="flex items-center gap-2">
-          <button class="btn btn-ghost btn-sm xl:hidden" type="button" @click="contextOpen = !contextOpen">
-            此刻
-          </button>
-          <RouterLink :to="{ name: 'user-profile-index' }" class="btn btn-ghost btn-sm hidden sm:inline-flex">
-            资料
-          </RouterLink>
           <button v-if="loggedIn" class="btn btn-ghost btn-sm" type="button" @click="logout">退出</button>
           <RouterLink v-else :to="{ name: 'user-account-login-index' }" class="btn btn-primary btn-sm">
             登录
           </RouterLink>
+          <RouterLink
+            :to="{ name: 'user-profile-index' }"
+            class="grid size-10 place-items-center rounded-full border border-[#dee8cf] bg-[#ecf3da]"
+            aria-label="打开资料"
+          >
+            <img :src="loggedIn ? cupIcon : symbol" alt="" class="size-6" />
+          </RouterLink>
         </div>
       </header>
 
-      <div class="flex min-h-0 flex-1">
-        <main class="min-w-0 flex-1 overflow-y-auto">
-          <slot />
-        </main>
-
-        <aside
-          class="w-80 shrink-0 border-l border-base-300 bg-base-100 p-5 xl:block"
-          :class="contextOpen ? 'fixed inset-y-0 right-0 z-30 block shadow-xl xl:static xl:shadow-none' : 'hidden'"
-        >
-          <div class="mb-4 flex items-center justify-between xl:hidden">
-            <p class="font-medium">此刻</p>
-            <button class="btn btn-ghost btn-sm" type="button" @click="contextOpen = false">关闭</button>
-          </div>
-          <div class="flex items-center gap-3">
-            <EeAvatar size="lg" />
-            <div>
-              <p class="text-xs text-base-content/45">你的小同伴</p>
-              <h2 class="companion-serif mt-1 text-2xl">{{ status?.persona?.name || 'ee' }}</h2>
-            </div>
-          </div>
-          <p class="mt-3 text-sm leading-6 text-base-content/70">
-            {{ status?.persona?.style || '安静，记得你在意的事。' }}
-          </p>
-
-          <div class="mt-6 space-y-3">
-            <div
-              v-for="item in status?.modules || []"
-              :key="item.module"
-              class="rounded-box border border-base-300 bg-base-200/70 p-3"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-sm font-medium">{{ moduleLabels[item.module] || item.module }}</p>
-                <span class="badge badge-ghost badge-sm">{{ item.ready ? '可用' : '未接通' }}</span>
-              </div>
-              <p class="mt-1 text-xs leading-5 text-base-content/65">{{ item.detail }}</p>
-            </div>
-          </div>
-        </aside>
-      </div>
+      <main class="min-w-0 flex-1 overflow-y-auto">
+        <slot />
+      </main>
     </div>
 
     <div class="drawer-side z-40">
       <label for="workspace-drawer" aria-label="关闭侧栏" class="drawer-overlay"></label>
-      <aside class="flex min-h-full w-72 flex-col bg-base-100 px-4 py-5">
-        <div class="mb-6 flex items-center gap-3 px-2">
-          <EeAvatar size="md" />
-          <div>
-            <p class="companion-serif text-lg leading-none">ee</p>
-            <p class="mt-1 text-xs text-base-content/55">抹茶主题</p>
-          </div>
-        </div>
+      <aside class="flex min-h-full w-72 flex-col border-r border-[var(--mori-line)] bg-[var(--mori-rail)] px-4 py-5">
+        <RouterLink :to="{ name: 'homepage-index' }" class="mb-6 px-2" @click="closeDrawer">
+          <img :src="lockup" alt="mori" class="h-10 w-auto" />
+        </RouterLink>
 
-        <RouterLink :to="{ name: 'homepage-index' }" class="btn btn-primary mb-5 justify-start">
+        <RouterLink :to="{ name: 'homepage-index' }" class="btn btn-primary mb-5 justify-start" @click="closeDrawer">
           开始一段对话
         </RouterLink>
 
-        <p class="px-2 text-xs tracking-[0.16em] text-base-content/45">工作台</p>
-        <ul class="menu mt-2 w-full gap-1 px-0">
-          <li v-for="item in navItems" :key="item.name">
-            <RouterLink
-              :to="{ name: item.name }"
-              active-class="menu-active"
-              class="rounded-box py-3"
-              @click="closeDrawer"
-            >
-              <component :is="item.icon" />
-              <span>{{ item.label }}</span>
-            </RouterLink>
-          </li>
-        </ul>
+        <p class="px-2 text-xs tracking-[0.16em] text-[var(--mori-muted)]">工作台</p>
+        <nav class="mt-2 flex flex-col gap-1">
+          <RouterLink
+            v-for="item in navItems"
+            :key="item.name"
+            :to="{ name: item.name }"
+            class="flex items-center gap-3 rounded-xl px-3 py-3 text-[var(--mori-ink)] hover:bg-[var(--mori-active)]"
+            :aria-current="route.name === item.name ? 'page' : undefined"
+            :class="route.name === item.name ? 'bg-[var(--mori-active)] font-bold text-[var(--mori-dark)]' : ''"
+            @click="closeDrawer"
+          >
+            <img :src="item.icon" alt="" class="size-5" />
+            <span>{{ item.label }}</span>
+          </RouterLink>
+        </nav>
 
-        <div class="mt-6 rounded-box border border-dashed border-base-300 p-3">
-          <p class="text-xs tracking-[0.16em] text-base-content/45">最近对话</p>
-          <p v-if="!loggedIn" class="mt-2 text-sm leading-6 text-base-content/65">登录后才会列出保存的会话。</p>
-          <p v-else-if="!sessions.length" class="mt-2 text-sm leading-6 text-base-content/65">还没有保存的会话。</p>
+        <div class="mt-6 rounded-[18px] border border-dashed border-[var(--mori-line)] bg-white/70 p-3">
+          <p class="text-xs tracking-[0.16em] text-[var(--mori-muted)]">最近对话</p>
+          <p v-if="!loggedIn" class="mt-2 text-sm leading-6 text-[var(--mori-muted)]">登录后才会列出保存的会话。</p>
+          <p v-else-if="!sessions.length" class="mt-2 text-sm leading-6 text-[var(--mori-muted)]">还没有保存的会话。</p>
           <button
             v-for="item in sessions"
             :key="item.session_id"
@@ -202,6 +151,9 @@ watch(() => route.fullPath, refreshShell)
         </div>
 
         <div class="mt-auto space-y-1 pt-6">
+          <p class="px-2 text-xs leading-5 text-[var(--mori-muted)]">
+            {{ status?.persona?.style || '安静，记得你在意的事。' }}
+          </p>
           <RouterLink :to="{ name: 'user-space-index', params: { user_id: 'me' } }" class="btn btn-ghost btn-sm w-full justify-start">
             个人空间
           </RouterLink>

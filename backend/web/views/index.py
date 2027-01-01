@@ -12,6 +12,19 @@ def _frontend_dir() -> Path:
 
 def index(request):
     """Serve the built Vue SPA so history-mode frontend routes work."""
+    relative = request.path.lstrip("/")
+    if relative and ".." not in relative:
+        public_path = _frontend_dir() / relative
+        if public_path.is_file():
+            content_type = "application/octet-stream"
+            if relative.endswith(".svg"):
+                content_type = "image/svg+xml"
+            elif relative.endswith(".png"):
+                content_type = "image/png"
+            elif relative.endswith(".ico"):
+                content_type = "image/x-icon"
+            return FileResponse(public_path.open("rb"), content_type=content_type)
+
     index_path = _frontend_dir() / "index.html"
     if index_path.is_file():
         return FileResponse(index_path.open("rb"), content_type="text/html; charset=utf-8")
@@ -34,11 +47,16 @@ def favicon(request):
 
 
 def frontend_public_file(request, filename: str):
-    allowed = {"ee-avatar.png", "favicon.ico"}
+    allowed = {"favicon.svg", "favicon.ico", "mori-app-180.png"}
     if filename not in allowed:
         return HttpResponse(status=404)
     file_path = _frontend_dir() / filename
     if not file_path.is_file():
         return HttpResponse(status=404)
-    content_type = "image/png" if filename.endswith(".png") else "image/x-icon"
+    if filename.endswith(".svg"):
+        content_type = "image/svg+xml"
+    elif filename.endswith(".png"):
+        content_type = "image/png"
+    else:
+        content_type = "image/x-icon"
     return FileResponse(file_path.open("rb"), content_type=content_type)

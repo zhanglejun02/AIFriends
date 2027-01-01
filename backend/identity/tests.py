@@ -13,7 +13,7 @@ class IdentityTests(TestCase):
 
     def test_persona_is_stable(self):
         persona = get_identity_service().companion_persona()
-        self.assertEqual(persona.name, "ee")
+        self.assertEqual(persona.name, "mori")
         self.assertTrue(persona.constraints)
 
     def test_register_and_me(self):

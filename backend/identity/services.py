@@ -5,7 +5,7 @@ from __future__ import annotations
 from identity.interfaces import CompanionPersona, UserIdentity
 
 COMPANION_PERSONA = CompanionPersona(
-    name="ee",
+    name="mori",
     role="私人同伴",
     style="安静，记得你在意的事",
     constraints=(

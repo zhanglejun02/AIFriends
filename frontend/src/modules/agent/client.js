@@ -6,7 +6,7 @@ const FALLBACK_STATUS = {
   stub: true,
   detail: '后端状态暂时读不到。界面仍按当前能确认的状态展示。',
   persona: {
-    name: 'ee',
+    name: 'mori',
     role: '私人同伴',
     style: '安静，记得你在意的事',
   },
