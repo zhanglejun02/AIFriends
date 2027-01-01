@@ -1,37 +1,47 @@
 # AIFriends architecture
 
-This repository is a Django + Vue personal assistant. The current pass only
-puts module boundaries in place. Memory, tools, and model calls are stubs.
+This repository is a Django + Vue personal assistant. Login, conversation
+storage, and memory persistence are wired. Model calls and tools are still
+stubs.
 
 ## Modules
 
 | Module | Django app | Responsibility |
 | --- | --- | --- |
 | Identity / persona | `backend/identity/` | Who the user is, and the companion's stable persona |
-| Conversation | `backend/conversation/` | Sessions and turns |
-| Memory | `backend/memory/` | Curated long-term recall, separate from the session window |
+| Conversation | `backend/conversation/` | Sessions and turns for signed-in users |
+| Memory | `backend/memory/` | Long-term recall, separate from the session window |
 | Tools / permissions | `backend/tools/` | Capability registry and approval policy |
 | Agent runtime | `backend/agent/` | Turn loop and model-provider seam |
 | Web shell | `backend/web/` | SPA hosting and JWT token routes |
 | UI shell | `frontend/src/` | Conversation-first workspace |
 
-## Runtime loop (not wired)
+## Runtime loop
 
 1. Read identity and persona.
-2. Load the conversation window.
-3. Recall relevant memory.
-4. List tools allowed by the permission policy.
-5. Call a model provider.
-6. Execute approved tools and persist the turn.
+2. If the user is signed in, load or create the conversation and save the turn.
+3. Recall relevant memory, skipping forgotten items and search-blocked source turns.
+4. Honor explicit remember / forget / list commands.
+5. List tools allowed by the permission policy.
+6. Call a model provider when one is configured.
+7. Persist the assistant turn when a real reply exists.
 
-`agent.stubs.UnconfiguredModelProvider` refuses every call. No vendor SDK or
-secret is present.
+Anonymous chat is allowed, but nothing is written. `agent.stubs.UnconfiguredModelProvider`
+still refuses model calls. No vendor SDK or secret is present.
+
+Deleting a memory blocks its source turns from search. Opening that chat still
+shows the original text.
 
 ## Status APIs
 
 - `GET /api/agent/status/`
 - `GET /api/identity/status/`
+- `POST /api/identity/register/`
+- `GET /api/identity/me/`
 - `GET /api/conversation/status/`
+- `GET|POST /api/conversation/sessions/`
 - `GET /api/memory/status/`
+- `GET|POST /api/memory/`
+- `GET /api/memory/export/`
 - `GET /api/tools/status/`
-- `POST /api/agent/turn/` returns 503 with an empty reply
+- `POST /api/agent/turn/`

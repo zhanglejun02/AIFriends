@@ -1,24 +1,9 @@
-"""Stub memory store. Nothing is written, recalled, or forgotten."""
+"""Compatibility import. Memory now persists for signed-in users."""
 
-from __future__ import annotations
+from memory.store import DjangoMemoryStore, MemoryAuthRequired, MemoryNotFound, get_memory_store
 
-from memory.interfaces import MemoryRecord
+StubMemoryStore = DjangoMemoryStore
 
 
 class MemoryNotReady(RuntimeError):
-    """Raised when a caller tries to mutate memory before the store is wired."""
-
-
-class StubMemoryStore:
-    def remember(self, user_id: str | None, record: MemoryRecord) -> MemoryRecord:
-        raise MemoryNotReady("Memory store is a stub. Nothing is written.")
-
-    def recall(self, user_id: str | None, query: str) -> list[MemoryRecord]:
-        return []
-
-    def forget(self, user_id: str | None, memory_id: str) -> None:
-        raise MemoryNotReady("Memory store is a stub. Nothing is forgotten.")
-
-
-def get_memory_store() -> StubMemoryStore:
-    return StubMemoryStore()
+    """Raised only by older callers that still expect a stub refusal."""

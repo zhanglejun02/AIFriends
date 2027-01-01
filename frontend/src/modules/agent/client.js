@@ -1,8 +1,10 @@
+import { apiFetch } from '@/modules/auth/session'
+
 const FALLBACK_STATUS = {
   product: 'AIFriends',
   ready: false,
   stub: true,
-  detail: '后端状态暂时读不到。界面仍按骨架模式展示，不会假装已经接通。',
+  detail: '后端状态暂时读不到。界面仍按当前能确认的状态展示。',
   persona: {
     name: '阿伴',
     role: '私人同伴',
@@ -13,19 +15,19 @@ const FALLBACK_STATUS = {
     authenticated: false,
   },
   modules: [
-    { module: 'identity', ready: false, stub: true, detail: '登录尚未接通，人设仍是本地草稿。' },
-    { module: 'conversation', ready: false, stub: true, detail: '会话不会保存，消息不会发给模型。' },
-    { module: 'memory', ready: false, stub: true, detail: '没有写入或检索。' },
+    { module: 'identity', ready: false, stub: true, detail: '身份状态暂时读不到。' },
+    { module: 'conversation', ready: false, stub: true, detail: '会话状态暂时读不到。' },
+    { module: 'memory', ready: false, stub: true, detail: '记忆状态暂时读不到。' },
     { module: 'tools', ready: false, stub: true, detail: '工具注册表为空。' },
-    { module: 'permissions', ready: false, stub: true, detail: '有副作用的调用会被拒绝，审批界面尚未接通。' },
-    { module: 'agent', ready: false, stub: true, detail: '运行时只组装上下文，不调用任何模型提供方。' },
+    { module: 'permissions', ready: false, stub: true, detail: '有副作用的调用会被拒绝。' },
+    { module: 'agent', ready: false, stub: true, detail: '模型还没有接通。' },
   ],
   counts: { sessions: 0, memories: 0, tools: 0 },
 }
 
 export async function loadAgentStatus() {
   try {
-    const response = await fetch('/api/agent/status/')
+    const response = await apiFetch('/api/agent/status/')
     if (!response.ok) {
       return FALLBACK_STATUS
     }
@@ -35,24 +37,46 @@ export async function loadAgentStatus() {
   }
 }
 
-export async function submitTurn(message) {
+export async function submitTurn(message, sessionId = 'draft') {
   try {
-    const response = await fetch('/api/agent/turn/', {
+    const response = await apiFetch('/api/agent/turn/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ session_id: 'draft', message }),
+      body: JSON.stringify({ session_id: sessionId || 'draft', message }),
     })
     const data = await response.json().catch(() => ({}))
     return {
-      stub: true,
-      reply: '',
-      detail: data.detail || '对话运行时尚未接通，这条消息没有发给模型。',
+      session_id: data.session_id || sessionId,
+      reply: data.reply || '',
+      stub: data.stub !== false,
+      persisted: Boolean(data.persisted),
+      detail: data.detail || '这一轮没有得到回复。',
+      memories: data.memories || [],
     }
   } catch {
     return {
-      stub: true,
+      session_id: sessionId,
       reply: '',
-      detail: '对话运行时尚未接通，这条消息没有发给模型。',
+      stub: true,
+      persisted: false,
+      detail: '这一轮没有送到后端。',
+      memories: [],
     }
   }
+}
+
+export async function loadSessions() {
+  try {
+    const response = await apiFetch('/api/conversation/sessions/')
+    if (!response.ok) return []
+    const data = await response.json()
+    return data.sessions || []
+  } catch {
+    return []
+  }
+}
+
+export async function loadSession(sessionId) {
+  const response = await apiFetch(`/api/conversation/sessions/${sessionId}/`)
+  if (!response.ok) return null
+  return response.json()
 }

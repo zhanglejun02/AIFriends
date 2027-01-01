@@ -1,11 +1,33 @@
 <script setup>
-import { ref } from 'vue'
-import { submitTurn } from '@/modules/agent/client'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { loadSession, submitTurn } from '@/modules/agent/client'
+import { isLoggedIn } from '@/modules/auth/session'
 
 const draft = ref('')
-const notice = ref('我在这儿。想说什么都可以，这一轮还不会发给模型。')
-const pendingMessage = ref('')
+const notice = ref('我在这儿。想说什么都可以。')
+const turns = ref([])
+const sessionId = ref('draft')
 const sending = ref(false)
+const route = useRoute()
+const router = useRouter()
+const loggedIn = computed(() => isLoggedIn())
+
+async function restoreSession() {
+  const saved = route.query.session || sessionStorage.getItem('aifriends_session')
+  if (loggedIn.value && saved) {
+    const session = await loadSession(saved)
+    if (session) {
+      sessionId.value = session.session_id
+      turns.value = session.turns || []
+      sessionStorage.setItem('aifriends_session', session.session_id)
+      return
+    }
+  }
+  if (!loggedIn.value) {
+    notice.value = '未登录也可以聊，但刷新后不会留下，也不会写入记忆。'
+  }
+}
 
 const prompts = [
   '今天有点累，想随便聊聊',
@@ -13,15 +35,34 @@ const prompts = [
   '记住我更喜欢简短的回答',
 ]
 
+onMounted(restoreSession)
+watch(() => route.query.session, restoreSession)
+
 async function send() {
   const message = draft.value.trim()
   if (!message || sending.value) {
     return
   }
   sending.value = true
-  pendingMessage.value = message
-  const result = await submitTurn(message)
-  notice.value = result.detail || '对话运行时尚未接通，这条消息没有发给模型。'
+  turns.value = [...turns.value, { role: 'user', content: message }]
+  const result = await submitTurn(message, sessionId.value)
+  if (result.persisted && result.session_id) {
+    sessionId.value = result.session_id
+    sessionStorage.setItem('aifriends_session', result.session_id)
+    const session = await loadSession(result.session_id)
+    if (session) turns.value = session.turns || turns.value
+  }
+  if (result.reply) {
+    if (!result.persisted) {
+      turns.value = [...turns.value, { role: 'assistant', content: result.reply }]
+    }
+    notice.value = result.persisted ? '这一轮已经留下。' : result.reply
+  } else {
+    notice.value = result.detail
+    if (!result.persisted) {
+      turns.value = [...turns.value, { role: 'assistant', content: result.detail }]
+    }
+  }
   draft.value = ''
   sending.value = false
 }
@@ -29,27 +70,45 @@ async function send() {
 function usePrompt(text) {
   draft.value = text
 }
+
+function startFresh() {
+  sessionId.value = 'draft'
+  sessionStorage.removeItem('aifriends_session')
+  turns.value = []
+  notice.value = loggedIn.value ? '新的一段对话。' : '未登录也可以聊，但刷新后不会留下。'
+  if (route.query.session) {
+    router.replace({ name: 'homepage-index' })
+  }
+}
 </script>
 
 <template>
   <section class="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-3xl flex-col px-4 py-8 sm:px-8">
-    <div class="mb-8">
-      <p class="text-sm text-base-content/50">私人同伴 · 对话还是骨架</p>
-      <h2 class="companion-serif mt-2 text-4xl leading-tight">我在这儿。</h2>
-      <p class="mt-3 max-w-xl text-base leading-7 text-base-content/70">
-        这是你的工作台，不是内容广场。先把想说的话放下，记忆和工具接通之前，我不会假装已经办完。
-      </p>
+    <div class="mb-8 flex items-start justify-between gap-4">
+      <div>
+        <p class="text-sm text-base-content/50">私人同伴 · {{ loggedIn ? '会话会保存' : '未登录，不保存' }}</p>
+        <h2 class="companion-serif mt-2 text-4xl leading-tight">我在这儿。</h2>
+        <p class="mt-3 max-w-xl text-base leading-7 text-base-content/70">
+          这是你的工作台。模型还没有接通；登录后，你说的话和你让我记住的事会留下来。
+        </p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" @click="startFresh">新对话</button>
     </div>
 
     <div class="flex-1 space-y-4">
-      <article v-if="pendingMessage" class="rounded-box border border-base-300 bg-base-100 p-5">
-        <p class="text-xs tracking-[0.16em] text-base-content/45">你</p>
-        <p class="mt-2 leading-7">{{ pendingMessage }}</p>
+      <article
+        v-for="(turn, index) in turns"
+        :key="`${turn.role}-${index}`"
+        class="rounded-box border border-base-300 bg-base-100 p-5"
+      >
+        <p class="text-xs tracking-[0.16em] text-base-content/45">{{ turn.role === 'user' ? '你' : '阿伴' }}</p>
+        <p class="mt-2 whitespace-pre-wrap leading-7">{{ turn.content }}</p>
       </article>
-      <article class="rounded-box border border-base-300 bg-base-100 p-5">
+      <article v-if="!turns.length" class="rounded-box border border-base-300 bg-base-100 p-5">
         <p class="text-xs tracking-[0.16em] text-base-content/45">阿伴</p>
-        <p class="mt-2 leading-7">{{ notice }}</p>
+        <p class="mt-2 whitespace-pre-wrap leading-7">{{ notice }}</p>
       </article>
+      <p v-else-if="notice && notice !== turns[turns.length - 1]?.content" class="text-sm leading-6 text-base-content/60">{{ notice }}</p>
 
       <div class="flex flex-wrap gap-2">
         <button
@@ -73,7 +132,7 @@ function usePrompt(text) {
         placeholder="写给阿伴…"
       ></textarea>
       <div class="mt-3 flex items-center justify-between gap-3">
-        <p class="text-xs text-base-content/50">发送只会询问运行时骨架，不会调用模型。</p>
+        <p class="text-xs text-base-content/50">可以说「记住……」「忘掉……」或「你记得什么」。</p>
         <button class="btn btn-primary" type="submit" :disabled="sending || !draft.trim()">
           {{ sending ? '确认中' : '放下这句话' }}
         </button>

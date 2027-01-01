@@ -7,11 +7,16 @@ import FriendIcon from '@/components/navbar/icons/FriendIcon.vue'
 import CreateIcon from '@/components/navbar/icons/CreateIcon.vue'
 import MemoryIcon from '@/components/navbar/icons/MemoryIcon.vue'
 import ToolsIcon from '@/components/navbar/icons/ToolsIcon.vue'
-import { loadAgentStatus } from '@/modules/agent/client'
+import { loadAgentStatus, loadSessions } from '@/modules/agent/client'
+import { clearTokens, isLoggedIn } from '@/modules/auth/session'
+import { useRouter } from 'vue-router'
 
 const route = useRoute()
+const router = useRouter()
 const status = ref(null)
+const sessions = ref([])
 const contextOpen = ref(false)
+const loggedIn = ref(isLoggedIn())
 
 const moduleLabels = {
   identity: '身份',
@@ -57,9 +62,27 @@ const pageTitle = computed(() => {
   return titles[route.name] || 'AI Friends'
 })
 
-onMounted(async () => {
+async function refreshShell() {
+  loggedIn.value = isLoggedIn()
   status.value = await loadAgentStatus()
-})
+  sessions.value = loggedIn.value ? await loadSessions() : []
+}
+
+function logout() {
+  clearTokens()
+  sessionStorage.removeItem('aifriends_session')
+  refreshShell()
+  router.push({ name: 'homepage-index' })
+}
+
+function openSession(sessionId) {
+  sessionStorage.setItem('aifriends_session', sessionId)
+  closeDrawer()
+  router.push({ name: 'homepage-index', query: { session: sessionId } })
+}
+
+onMounted(refreshShell)
+watch(() => route.fullPath, refreshShell)
 </script>
 
 <template>
@@ -83,7 +106,8 @@ onMounted(async () => {
           <RouterLink :to="{ name: 'user-profile-index' }" class="btn btn-ghost btn-sm hidden sm:inline-flex">
             资料
           </RouterLink>
-          <RouterLink :to="{ name: 'user-account-login-index' }" class="btn btn-primary btn-sm">
+          <button v-if="loggedIn" class="btn btn-ghost btn-sm" type="button" @click="logout">退出</button>
+          <RouterLink v-else :to="{ name: 'user-account-login-index' }" class="btn btn-primary btn-sm">
             登录
           </RouterLink>
         </div>
@@ -116,7 +140,7 @@ onMounted(async () => {
             >
               <div class="flex items-center justify-between gap-2">
                 <p class="text-sm font-medium">{{ moduleLabels[item.module] || item.module }}</p>
-                <span class="badge badge-ghost badge-sm">骨架</span>
+                <span class="badge badge-ghost badge-sm">{{ item.ready ? '可用' : '未接通' }}</span>
               </div>
               <p class="mt-1 text-xs leading-5 text-base-content/65">{{ item.detail }}</p>
             </div>
@@ -159,7 +183,17 @@ onMounted(async () => {
 
         <div class="mt-6 rounded-box border border-dashed border-base-300 p-3">
           <p class="text-xs tracking-[0.16em] text-base-content/45">最近对话</p>
-          <p class="mt-2 text-sm leading-6 text-base-content/65">还没有保存的会话。对话模块仍是骨架。</p>
+          <p v-if="!loggedIn" class="mt-2 text-sm leading-6 text-base-content/65">登录后才会列出保存的会话。</p>
+          <p v-else-if="!sessions.length" class="mt-2 text-sm leading-6 text-base-content/65">还没有保存的会话。</p>
+          <button
+            v-for="item in sessions"
+            :key="item.session_id"
+            class="btn btn-ghost btn-sm mt-2 w-full justify-start"
+            type="button"
+            @click="openSession(item.session_id)"
+          >
+            {{ item.title }}
+          </button>
         </div>
 
         <div class="mt-auto space-y-1 pt-6">
