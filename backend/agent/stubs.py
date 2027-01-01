@@ -109,7 +109,7 @@ class DjangoAgentRuntime:
         try:
             response = self.provider.complete(request)
         except ModelProviderNotConfigured:
-            detail = "这句话已经记下。模型还没有接通，所以怡怡暂时不能生成回复。"
+            detail = "这句话已经记下。模型还没有接通，所以ee暂时不能生成回复。"
             if recalled:
                 remembered = "；".join(item.content for item in recalled[:3])
                 detail = f"我记得：{remembered}。{detail}"

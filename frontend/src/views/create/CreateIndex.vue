@@ -1,12 +1,12 @@
 <template>
   <section class="mx-auto max-w-3xl px-4 py-8 sm:px-8">
-    <p class="text-sm text-base-content/50">先放在怡怡旁边</p>
+    <p class="text-sm text-base-content/50">先放在ee旁边</p>
     <h2 class="companion-serif mt-2 text-3xl">随手记</h2>
     <p class="mt-3 max-w-xl leading-7 text-base-content/70">
       这里是普通草稿，不进入长期记忆，也不会被自动学习。想法、待办、还没说完的话可以先放在这里。
     </p>
 
-    <div class="yiyi-card mt-8 rounded-box p-5">
+    <div class="ee-card mt-8 rounded-box p-5">
       <label class="label" for="note-draft">先写在这里</label>
       <textarea
         id="note-draft"

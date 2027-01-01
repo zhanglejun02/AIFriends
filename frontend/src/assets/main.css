@@ -14,10 +14,10 @@
   --color-base-content: #314226;
   --color-primary: #7fa34a;
   --color-primary-content: #f8fbef;
-  --color-secondary: #f3c9b8;
-  --color-secondary-content: #5a3b32;
-  --color-accent: #e39a8a;
-  --color-accent-content: #4a2d28;
+  --color-secondary: #d7e6b8;
+  --color-secondary-content: #314226;
+  --color-accent: #6f9a4d;
+  --color-accent-content: #f8fbef;
   --color-neutral: #4d6238;
   --color-neutral-content: #f8fbef;
   --color-info: #6f9a78;
@@ -45,7 +45,7 @@ body,
 body {
   background:
     radial-gradient(circle at top left, #f7fbe8 0, transparent 36%),
-    radial-gradient(circle at bottom right, #f6e4d8 0, transparent 32%),
+    radial-gradient(circle at bottom right, #e4f0c8 0, transparent 32%),
     #eef6dc;
   color: #314226;
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -57,16 +57,16 @@ body {
   letter-spacing: 0.01em;
 }
 
-.yiyi-card {
+.ee-card {
   border: 1px solid #d7e6b8;
   background: #f8fbef;
   box-shadow: 0 10px 24px rgba(127, 163, 74, 0.08);
 }
 
-.yiyi-user-card {
-  border: 1px solid #f0d4c8;
-  background: #fff7f2;
-  box-shadow: 0 10px 24px rgba(227, 154, 138, 0.08);
+.ee-user-card {
+  border: 1px solid #d7e6b8;
+  background: #f4f8e6;
+  box-shadow: 0 10px 24px rgba(127, 163, 74, 0.08);
 }
 
 .menu-active {

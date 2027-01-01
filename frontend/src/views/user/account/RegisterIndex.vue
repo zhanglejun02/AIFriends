@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { saveTokens } from '@/modules/auth/session'
-import YiyiAvatar from '@/components/companion/YiyiAvatar.vue'
+import EeAvatar from '@/components/companion/EeAvatar.vue'
 
 const router = useRouter()
 const username = ref('')
@@ -42,13 +42,13 @@ async function submit() {
 <template>
   <section class="mx-auto flex max-w-md flex-col px-4 py-12">
     <div class="mb-4 flex items-center gap-3">
-      <YiyiAvatar size="lg" />
-      <p class="text-sm text-base-content/50">怡怡想记住你</p>
+      <EeAvatar size="lg" />
+      <p class="text-sm text-base-content/50">ee想记住你</p>
     </div>
     <h2 class="companion-serif mt-2 text-3xl">给自己登记</h2>
     <p class="mt-3 leading-7 text-base-content/70">注册后就可以把对话和记忆留下来。</p>
 
-    <form class="fieldset yiyi-card mt-8 rounded-box p-5" @submit.prevent="submit">
+    <form class="fieldset ee-card mt-8 rounded-box p-5" @submit.prevent="submit">
       <label class="label" for="register-username">用户名</label>
       <input id="register-username" v-model="username" type="text" class="input w-full" placeholder="用户名" />
 

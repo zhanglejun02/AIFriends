@@ -7,7 +7,7 @@ import FriendIcon from '@/components/navbar/icons/FriendIcon.vue'
 import CreateIcon from '@/components/navbar/icons/CreateIcon.vue'
 import MemoryIcon from '@/components/navbar/icons/MemoryIcon.vue'
 import ToolsIcon from '@/components/navbar/icons/ToolsIcon.vue'
-import YiyiAvatar from '@/components/companion/YiyiAvatar.vue'
+import EeAvatar from '@/components/companion/EeAvatar.vue'
 import { loadAgentStatus, loadSessions } from '@/modules/agent/client'
 import { clearTokens, isLoggedIn } from '@/modules/auth/session'
 import { useRouter } from 'vue-router'
@@ -60,7 +60,7 @@ const pageTitle = computed(() => {
     '404': '没有这一页',
     'not-found': '没有这一页',
   }
-  return titles[route.name] || '怡怡'
+  return titles[route.name] || 'ee'
 })
 
 async function refreshShell() {
@@ -95,9 +95,9 @@ watch(() => route.fullPath, refreshShell)
           <label for="workspace-drawer" class="btn btn-square btn-ghost lg:hidden" aria-label="打开侧栏">
             <MenuIcon />
           </label>
-          <YiyiAvatar size="sm" />
+          <EeAvatar size="sm" />
           <div>
-            <p class="text-xs text-base-content/50">怡怡在这儿</p>
+            <p class="text-xs text-base-content/50">ee在这儿</p>
             <h1 class="companion-serif text-xl leading-tight">{{ pageTitle }}</h1>
           </div>
         </div>
@@ -129,14 +129,14 @@ watch(() => route.fullPath, refreshShell)
             <button class="btn btn-ghost btn-sm" type="button" @click="contextOpen = false">关闭</button>
           </div>
           <div class="flex items-center gap-3">
-            <YiyiAvatar size="lg" />
+            <EeAvatar size="lg" />
             <div>
               <p class="text-xs text-base-content/45">你的小同伴</p>
-              <h2 class="companion-serif mt-1 text-2xl">{{ status?.persona?.name || '怡怡' }}</h2>
+              <h2 class="companion-serif mt-1 text-2xl">{{ status?.persona?.name || 'ee' }}</h2>
             </div>
           </div>
           <p class="mt-3 text-sm leading-6 text-base-content/70">
-            {{ status?.persona?.style || '软软的，有点小脾气，记得你在意的事。' }}
+            {{ status?.persona?.style || '安静，记得你在意的事。' }}
           </p>
 
           <div class="mt-6 space-y-3">
@@ -160,10 +160,10 @@ watch(() => route.fullPath, refreshShell)
       <label for="workspace-drawer" aria-label="关闭侧栏" class="drawer-overlay"></label>
       <aside class="flex min-h-full w-72 flex-col bg-base-100 px-4 py-5">
         <div class="mb-6 flex items-center gap-3 px-2">
-          <YiyiAvatar size="md" />
+          <EeAvatar size="md" />
           <div>
-            <p class="companion-serif text-lg leading-none">怡怡</p>
-            <p class="mt-1 text-xs text-base-content/55">抹茶小包子</p>
+            <p class="companion-serif text-lg leading-none">ee</p>
+            <p class="mt-1 text-xs text-base-content/55">抹茶主题</p>
           </div>
         </div>
 

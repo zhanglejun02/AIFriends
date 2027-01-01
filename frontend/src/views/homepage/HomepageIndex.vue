@@ -3,10 +3,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { loadSession, submitTurn } from '@/modules/agent/client'
 import { isLoggedIn } from '@/modules/auth/session'
-import YiyiAvatar from '@/components/companion/YiyiAvatar.vue'
+import EeAvatar from '@/components/companion/EeAvatar.vue'
 
 const draft = ref('')
-const notice = ref('我在这儿呀。想说什么都可以。')
+const notice = ref('我在这儿。想说什么都可以。')
 const turns = ref([])
 const sessionId = ref('draft')
 const sending = ref(false)
@@ -91,10 +91,10 @@ function startFresh() {
     <div class="mb-8 flex items-start justify-between gap-4">
       <div>
         <div class="flex items-center gap-3">
-          <YiyiAvatar size="lg" />
+          <EeAvatar size="lg" />
           <div>
-            <p class="text-sm text-base-content/50">怡怡 · {{ loggedIn ? '会话会保存' : '未登录，不保存' }}</p>
-            <h2 class="companion-serif mt-1 text-3xl leading-tight sm:text-4xl">我在这儿呀。</h2>
+            <p class="text-sm text-base-content/50">ee · {{ loggedIn ? '会话会保存' : '未登录，不保存' }}</p>
+            <h2 class="companion-serif mt-1 text-3xl leading-tight sm:text-4xl">我在这儿。</h2>
           </div>
         </div>
         <p class="mt-3 max-w-xl text-base leading-7 text-base-content/70">
@@ -109,18 +109,18 @@ function startFresh() {
         v-for="(turn, index) in turns"
         :key="`${turn.role}-${index}`"
         class="rounded-box p-5"
-        :class="turn.role === 'user' ? 'yiyi-user-card' : 'yiyi-card'"
+        :class="turn.role === 'user' ? 'ee-user-card' : 'ee-card'"
       >
         <div class="flex items-center gap-2">
-          <YiyiAvatar v-if="turn.role !== 'user'" size="sm" />
-          <p class="text-xs text-base-content/45">{{ turn.role === 'user' ? '你' : '怡怡' }}</p>
+          <EeAvatar v-if="turn.role !== 'user'" size="sm" />
+          <p class="text-xs text-base-content/45">{{ turn.role === 'user' ? '你' : 'ee' }}</p>
         </div>
         <p class="mt-2 whitespace-pre-wrap leading-7">{{ turn.content }}</p>
       </article>
-      <article v-if="!turns.length" class="yiyi-card rounded-box p-5">
+      <article v-if="!turns.length" class="ee-card rounded-box p-5">
         <div class="flex items-center gap-2">
-          <YiyiAvatar size="sm" />
-          <p class="text-xs text-base-content/45">怡怡</p>
+          <EeAvatar size="sm" />
+          <p class="text-xs text-base-content/45">ee</p>
         </div>
         <p class="mt-2 whitespace-pre-wrap leading-7">{{ notice }}</p>
       </article>
@@ -145,12 +145,12 @@ function startFresh() {
         id="composer"
         v-model="draft"
         class="textarea textarea-bordered min-h-20 w-full bg-base-100 text-base leading-7 sm:min-h-28"
-        placeholder="写给怡怡…"
+        placeholder="写给ee…"
       ></textarea>
       <div class="mt-3 flex items-center justify-between gap-3">
         <p class="text-xs text-base-content/50">可以说「记住……」「忘掉……」或「你记得什么」。</p>
         <button class="btn btn-primary" type="submit" :disabled="sending || !draft.trim()">
-          {{ sending ? '等一下' : '说给怡怡' }}
+          {{ sending ? '等一下' : '说给ee' }}
         </button>
       </div>
     </form>

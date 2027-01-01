@@ -34,7 +34,7 @@ def favicon(request):
 
 
 def frontend_public_file(request, filename: str):
-    allowed = {"yiyi-avatar.png", "favicon.ico"}
+    allowed = {"ee-avatar.png", "favicon.ico"}
     if filename not in allowed:
         return HttpResponse(status=404)
     file_path = _frontend_dir() / filename

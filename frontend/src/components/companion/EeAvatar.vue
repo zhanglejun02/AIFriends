@@ -1,5 +1,5 @@
 <script setup>
-import avatar from '@/assets/yiyi-avatar.png'
+import avatar from '@/assets/ee-avatar.png'
 
 defineProps({
   size: {
@@ -18,7 +18,7 @@ const sizes = {
 <template>
   <img
     :src="avatar"
-    alt="怡怡"
+    alt="ee"
     class="rounded-full object-cover ring-2 ring-primary/20"
     :class="sizes[size] || sizes.md"
   />
