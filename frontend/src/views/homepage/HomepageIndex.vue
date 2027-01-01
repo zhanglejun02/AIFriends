@@ -108,7 +108,7 @@ function startFresh() {
         <p class="text-xs tracking-[0.16em] text-base-content/45">阿伴</p>
         <p class="mt-2 whitespace-pre-wrap leading-7">{{ notice }}</p>
       </article>
-      <p v-else class="text-sm leading-6 text-base-content/60">{{ notice }}</p>
+      <p v-else-if="notice && notice !== turns[turns.length - 1]?.content" class="text-sm leading-6 text-base-content/60">{{ notice }}</p>
 
       <div class="flex flex-wrap gap-2">
         <button
